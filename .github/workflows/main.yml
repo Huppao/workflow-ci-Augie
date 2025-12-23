@@ -1,0 +1,23 @@
+name: Training Model Otomatis
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install Dependencies
+      run: |
+        pip install mlflow scikit-learn pandas numpy
+
+    - name: Jalankan Training
+      run: |
+        python modelling.py
